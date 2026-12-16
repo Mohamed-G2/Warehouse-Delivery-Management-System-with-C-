@@ -1,0 +1,78 @@
+# sample_full_scenario.txt
+# Showcases:
+#  1) Dynamic VIP Priority overtaking Standard FIFO orders
+#  2) Perishable items (Items 1, 2, 5) requiring REF vehicles & respecting TTL
+#  3) Restock (S) unblocking a waiting high-value order
+#  4) Order Cancellation (C) removing a waiting order cleanly
+#  5) Vehicle Maintenance (M) removing/queuing trucks out of rotation
+#  6) Dynamic Road Reroutes (U) updating T[i][j] in O(1) and shifting nearest warehouse
+3 5 5
+
+# 7x7 Travel-Time Matrix: Warehouses = N0, N1, N2 | Destinations = N3, N4, N5, N6
+0 5 8 3 6 9 7
+5 0 4 6 3 5 8
+8 4 0 8 5 7 3
+3 6 8 0 4 6 7
+6 3 5 4 0 3 5
+9 5 7 6 3 0 4
+7 8 3 7 5 4 0
+
+# Vehicles: VID Type Speed Capacity RefrigeratedFlag HomeWID
+1 STD 1 35 0 0
+2 REF 2 25 1 0
+3 STD 1 40 0 1
+4 REF 2 30 1 1
+5 STD 2 35 0 2
+
+# Warehouses Inventory Blocks (WID followed by q1..q5)
+# Catalog defaults: I1=Vaccines(REF,TTL6), I2=Produce(REF,TTL8), I3=Electronics, I4=Tools, I5=Dairy(REF,TTL5)
+0
+8 10 4 6 6
+1
+6 8 5 8 5
+2
+0 6 10 10 0
+
+# 16 Discrete Events
+16
+# TS 1: Two STD orders and one VIP perishable vaccine order arrive
+R 1 201 3 10 STD 1
+3 3
+R 1 202 4 9 VIP 1
+1 4
+R 1 203 6 12 STD 1
+4 4
+# TS 2: Huge Electronics order waits for Restock (needs 12 of I3; W0 has 1, W1 has 5, W2 has 10)
+R 2 204 3 16 VIP 1
+3 12
+# TS 2: STD order waiting for I3 stock; will be canceled cleanly at TS 4
+R 2 205 3 18 STD 1
+3 11
+# TS 3: Dairy (REF, TTL=5) urgent VIP order -> must use fast REF truck (speed 2)
+R 3 206 5 11 VIP 1
+5 4
+# TS 3: Maintenance on V3 at W1 for 4 timesteps
+M 3 3 4
+# TS 4: Cancel waiting STD Order #205
+C 4 205
+# TS 5: Traffic congestion on N0 <-> N3 (3 -> 9), and shortcut opens on N2 <-> N5 (7 -> 2)
+U 5 0 3 9
+U 5 2 5 2
+# TS 6: Competing VIP orders arrive while fleet is stretched (tests dynamic VIP Priority Max-Heap)
+R 6 207 5 14 STD 1
+4 3
+R 6 208 5 12 VIP 2
+1 3
+3 2
+R 6 209 4 15 VIP 1
+2 5
+# TS 8: Restock W0 with +18 Electronics Kit (unblocks waiting VIP Order #204 and later VIP #210!)
+S 8 0 2
+3 18
+1 6
+# TS 9: Queue maintenance on V5 (if busy, starts right upon return)
+M 9 5 3
+# TS 10: Late VIP perishable order to test rerouted network & recovered fleet
+R 10 210 6 19 VIP 2
+2 4
+3 3

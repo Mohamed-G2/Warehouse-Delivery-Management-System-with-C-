@@ -1,0 +1,27 @@
+FT    OrderID   RT    WT    TransitTime  AssignedWID  AssignedVID  Filled    Value
+--------------------------------------------------------------------------------------
+3     202       1     0     2            1            4            Full      $480.00
+3     203       1     0     2            2            5            Full      $340.00
+4     201       1     0     3            0            1            Full      $450.00
+7     207       6     0     1            2            5            Full      $255.00
+8     206       3     0     5            0            2            Full      $140.00
+8     209       6     0     2            1            4            Full      $225.00
+17    204       2     6     9            0            1            Full      $1800.00
+18    208       6     7     5            0            2            Full      $660.00
+27    210       10    13    4            0            2            Full      $630.00
+
+==================== SUMMARY STATISTICS ====================
+Scenario: sample_full_scenario.txt
+Total Orders: 10  (VIP: 6, STD: 4)
+Fulfillment Breakdown:
+  Full:     9
+  Partial:  0
+  Unfilled: 0
+  Canceled: 1
+Average Waiting Time (WT):   2.89 timesteps
+Average Transit Time:        3.67 timesteps
+Total Delivered Revenue:     $4980.00
+On-Time Delivery Rate:       66.67% (6 / 9 with FT <= DueBy)
+Vehicle Utilization:         42.58% (66 / 155 vehicle-timesteps)
+Total Simulation Time:       31 timesteps
+============================================================

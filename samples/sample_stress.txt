@@ -1,0 +1,111 @@
+# sample_stress.txt
+# Larger Multi-Warehouse Stress Scenario:
+#   4 Warehouses (N0..N3), 6 Destinations (N4..N9), 8 Item Types, 10 Vehicles, 33 Events
+#   Includes heavy VIP/STD waves, perishable TTL routing, restocks, cancellations,
+#   maintenance windows, dynamic reroutes, AND 1 intentionally impossible oversized order (#320)
+#   to demonstrate the Deadlock Safeguard terminating cleanly.
+4 8 10
+
+# 10x10 Travel-Time Matrix
+0  5  9  7  3  6  8 10  9  6
+5  0  6  8  5  3  6  7  8  9
+9  6  0  5  9  7  3  4  6  8
+7  8  5  0  7  9  6  5  3  4
+3  5  9  7  0  4  7  9  8  6
+6  3  7  9  4  0  5  6  8  9
+8  6  3  6  7  5  0  3  5  7
+10 7  4  5  9  6  3  0  4  6
+9  8  6  3  8  8  5  4  0  3
+6  9  8  4  6  9  7  6  3  0
+
+# 10 Vehicles across 4 Warehouses
+1  STD 1 35 0 0
+2  REF 2 25 1 0
+3  STD 2 45 0 0
+4  STD 1 40 0 1
+5  REF 2 30 1 1
+6  STD 1 35 0 2
+7  REF 2 28 1 2
+8  STD 2 40 0 2
+9  STD 1 35 0 3
+10 REF 2 30 1 3
+
+# 4 Warehouses Inventory Blocks (q1..q8)
+0
+10 12 10 8 10 20 8 15
+1
+8  10 12 10 8 18 10 12
+2
+12 8  8  12 10 15 12 10
+3
+6  10 14 10 8  22 6  14
+
+# 33 Events
+33
+R 1  301 4 10 VIP 2
+1 4
+3 3
+R 1  302 5 12 STD 1
+6 8
+R 1  303 6 11 VIP 1
+5 5
+R 2  304 7 14 STD 2
+4 4
+8 5
+R 2  305 8 10 VIP 1
+7 4
+R 2  306 9 13 STD 1
+3 5
+R 3  307 4 12 VIP 1
+2 6
+R 3  308 5 16 STD 2
+3 4
+6 6
+M 3  1  4
+R 4  309 6 13 VIP 2
+1 3
+5 3
+R 4  310 7 18 STD 1
+4 15
+U 5  0  4  8
+U 5  2  6  2
+R 5  311 8 15 VIP 1
+3 6
+R 5  312 9 14 VIP 1
+7 5
+C 6  310
+R 6  313 4 16 STD 2
+6 10
+8 6
+R 7  314 5 15 VIP 1
+1 5
+M 7  5  5
+R 8  315 6 18 STD 1
+2 6
+S 8  0  3
+1 10
+3 10
+5 8
+R 9  316 7 19 VIP 2
+3 5
+4 4
+R 9  317 8 20 STD 1
+8 8
+U 10 3  8  7
+U 10 1  5  2
+R 10 318 9 18 VIP 1
+5 4
+R 11 319 4 21 STD 1
+4 6
+S 11 2  2
+3 12
+7 10
+M 12 10 4
+R 12 320 9 25 STD 1
+4 30
+R 13 321 5 22 VIP 2
+1 4
+2 4
+R 14 322 6 24 VIP 1
+3 6
+C 14 319
